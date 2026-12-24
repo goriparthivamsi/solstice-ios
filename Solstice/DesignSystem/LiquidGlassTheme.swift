@@ -33,63 +33,56 @@ enum SolsticeSurfaceMode: Equatable {
     case settings(CircadianPhase)
 }
 
-/// Animated atmospheric backdrop adapting seamlessly across Home (obsidian-amber-violet),
+/// Atmospheric backdrop adapting cleanly across Home (obsidian-amber-violet),
 /// Active Focus (ocean-teal aurora), and Rhythm Insights (midnight-plum to soft-peach).
+/// Rendered statically per mode (no continuous TimelineView) so iOS 26 Liquid Glass
+/// surfaces never stall re-sampling a 24fps blurred backdrop.
 struct CircadianMeshBackground: View {
     let mode: SolsticeSurfaceMode
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: reduceMotion)) { context in
-            let t = reduceMotion ? 0.0 : context.date.timeIntervalSinceReferenceDate
-            let swayX = Float(0.045 * sin(t * 0.18))
-            let swayY = Float(0.04 * cos(t * 0.14))
+        ZStack {
+            MeshGradient(
+                width: 3,
+                height: 3,
+                points: [
+                    SIMD2<Float>(0.0, 0.0),
+                    SIMD2<Float>(0.52, 0.0),
+                    SIMD2<Float>(1.0, 0.0),
+                    SIMD2<Float>(0.0, 0.48),
+                    SIMD2<Float>(0.48, 0.52),
+                    SIMD2<Float>(1.0, 0.52),
+                    SIMD2<Float>(0.0, 1.0),
+                    SIMD2<Float>(0.52, 1.0),
+                    SIMD2<Float>(1.0, 1.0)
+                ],
+                colors: palette(for: mode)
+            )
+            .ignoresSafeArea()
 
-            ZStack {
-                MeshGradient(
-                    width: 3,
-                    height: 3,
-                    points: [
-                        SIMD2<Float>(0.0, 0.0),
-                        SIMD2<Float>(0.5 + swayX, 0.0),
-                        SIMD2<Float>(1.0, 0.0),
-                        SIMD2<Float>(0.0, 0.5 - swayY),
-                        SIMD2<Float>(0.5 - swayX, 0.5 + swayY),
-                        SIMD2<Float>(1.0, 0.5 + swayY),
-                        SIMD2<Float>(0.0, 1.0),
-                        SIMD2<Float>(0.5 + swayX, 1.0),
-                        SIMD2<Float>(1.0, 1.0)
-                    ],
-                    colors: palette(for: mode)
-                )
-                .ignoresSafeArea()
-
-                if case .activeFocus = mode {
-                    // Luminous diagonal ocean-teal aurora veil behind the breathing sphere.
-                    auroraVeil(time: t)
-                }
-
-                // Soft vignette keeps foreground refractive glass cards crisp and legible.
-                RadialGradient(
-                    colors: [
-                        Color.clear,
-                        Color.black.opacity(0.32)
-                    ],
-                    center: .center,
-                    startRadius: 140,
-                    endRadius: 680
-                )
-                .ignoresSafeArea()
+            if case .activeFocus = mode {
+                auroraVeil
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .clipped()
+
+            // Soft vignette keeps foreground refractive glass cards crisp and legible.
+            RadialGradient(
+                colors: [
+                    Color.clear,
+                    Color.black.opacity(0.32)
+                ],
+                center: .center,
+                startRadius: 140,
+                endRadius: 680
+            )
+            .ignoresSafeArea()
         }
-        .animation(.easeInOut(duration: 0.9), value: mode)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
+        .drawingGroup()
+        .animation(.easeOut(duration: 0.26), value: mode)
     }
 
-    @ViewBuilder
-    private func auroraVeil(time: TimeInterval) -> some View {
-        let drift = CGFloat(sin(time * 0.22) * 18)
+    private var auroraVeil: some View {
         ZStack {
             Ellipse()
                 .fill(
@@ -105,8 +98,8 @@ struct CircadianMeshBackground: View {
                 )
                 .frame(width: 520, height: 220)
                 .rotationEffect(.degrees(-28))
-                .offset(x: 80 + drift, y: -120 - drift * 0.5)
-                .blur(radius: 48)
+                .offset(x: 80, y: -120)
+                .blur(radius: 44)
 
             Ellipse()
                 .fill(
@@ -122,8 +115,8 @@ struct CircadianMeshBackground: View {
                 )
                 .frame(width: 480, height: 200)
                 .rotationEffect(.degrees(-32))
-                .offset(x: -70 - drift, y: 180 + drift * 0.4)
-                .blur(radius: 52)
+                .offset(x: -70, y: 180)
+                .blur(radius: 48)
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)

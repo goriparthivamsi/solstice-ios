@@ -201,7 +201,8 @@ struct RhythmInsightsView: View {
                 ForEach(TimeRange.allCases) { range in
                     let isSelected = range == selectedRange
                     Button {
-                        withAnimation(.spring(response: 0.32, dampingFraction: 0.78)) {
+                        guard selectedRange != range else { return }
+                        withAnimation(.spring(response: 0.22, dampingFraction: 0.86)) {
                             selectedRange = range
                         }
                     } label: {
@@ -233,6 +234,7 @@ struct RhythmInsightsView: View {
                                         .matchedGeometryEffect(id: "rhythmSegment", in: segmentNamespace)
                                 }
                             }
+                            .contentShape(Capsule())
                     }
                     .buttonStyle(.plain)
                 }

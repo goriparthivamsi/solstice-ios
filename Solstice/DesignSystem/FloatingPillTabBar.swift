@@ -47,7 +47,8 @@ struct FloatingPillTabBar: View {
             ForEach(SolsticeTab.allCases) { tab in
                 let isSelected = tab == selection
                 Button {
-                    withAnimation(.spring(response: 0.34, dampingFraction: 0.76)) {
+                    guard selection != tab else { return }
+                    withAnimation(.spring(response: 0.22, dampingFraction: 0.86)) {
                         selection = tab
                     }
                 } label: {
@@ -91,6 +92,7 @@ struct FloatingPillTabBar: View {
                                     .matchedGeometryEffect(id: "activeTabLens", in: pillNamespace)
                             }
                         }
+                        .contentShape(Capsule())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(tab.title)
@@ -112,7 +114,7 @@ struct FloatingPillTabBar: View {
         if #available(iOS 26.0, *) {
             capsule
                 .fill(Color.white.opacity(0.06))
-                .glassEffect(.regular.interactive(), in: capsule)
+                .glassEffect(.regular, in: capsule)
                 .overlay {
                     capsule
                         .strokeBorder(
@@ -128,7 +130,8 @@ struct FloatingPillTabBar: View {
                             lineWidth: 1.0
                         )
                 }
-                .shadow(color: Color.black.opacity(0.36), radius: 26, x: 0, y: 12)
+                .shadow(color: Color.black.opacity(0.36), radius: 22, x: 0, y: 10)
+                .allowsHitTesting(false)
         } else {
             capsule
                 .fill(.ultraThinMaterial)

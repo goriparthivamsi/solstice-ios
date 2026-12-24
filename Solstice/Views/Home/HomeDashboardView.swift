@@ -12,10 +12,14 @@ struct HomeDashboardView: View {
     let onOpenSoundMixer: () -> Void
     let onOpenSettings: () -> Void
 
-    private var formattedDateString: String {
+    private static let dayFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateFormat = "EEE, MMM d"
-        return formatter.string(from: .now)
+        return formatter
+    }()
+
+    private var formattedDateString: String {
+        Self.dayFormatter.string(from: .now)
     }
 
     var body: some View {
@@ -281,10 +285,10 @@ struct CircadianEnergyRingView: View {
     let reduceMotion: Bool
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: reduceMotion)) { context in
-            let t = reduceMotion ? 0.0 : context.date.timeIntervalSinceReferenceDate
-            let progress = Double(energyPercent) / 100.0
+        let progress = Double(energyPercent) / 100.0
 
+        ZStack {
+            // Static rasterized glowing ring layer (avoids 30fps blur/shadow re-renders).
             ZStack {
                 // Warm amber-left to violet-right ambient atmospheric bloom behind ring
                 Circle()
@@ -302,11 +306,11 @@ struct CircadianEnergyRingView: View {
                         )
                     )
                     .frame(width: 266, height: 266)
-                    .blur(radius: 34)
+                    .blur(radius: 30)
                     .opacity(0.75)
 
                 // Floating subtle bokeh dust
-                ringBokeh(time: t)
+                ringBokeh
 
                 // Outer frosted glass ring track
                 Circle()
@@ -362,45 +366,44 @@ struct CircadianEnergyRingView: View {
                     )
                     .rotationEffect(.degrees(-90))
                     .frame(width: 246, height: 246)
-
-                // Center circadian telemetry
-                VStack(spacing: 4) {
-                    Text(headline)
-                        .font(.system(size: 18, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.92))
-
-                    Text("\(energyPercent)%")
-                        .font(SolsticeTypography.energyPercent)
-                        .monospacedDigit()
-                        .foregroundStyle(.white)
-                        .contentTransition(.numericText())
-                        .shadow(color: Color.black.opacity(0.25), radius: 8, y: 2)
-
-                    Text(subtitle)
-                        .font(.system(size: 12.5, weight: .medium, design: .rounded))
-                        .foregroundStyle(Color.white.opacity(0.68))
-                }
             }
-            .frame(width: 280, height: 280)
+            .drawingGroup()
+
+            // Center circadian telemetry
+            VStack(spacing: 4) {
+                Text(headline)
+                    .font(.system(size: 18, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.92))
+
+                Text("\(energyPercent)%")
+                    .font(SolsticeTypography.energyPercent)
+                    .monospacedDigit()
+                    .foregroundStyle(.white)
+                    .contentTransition(.numericText())
+                    .shadow(color: Color.black.opacity(0.25), radius: 8, y: 2)
+
+                Text(subtitle)
+                    .font(.system(size: 12.5, weight: .medium, design: .rounded))
+                    .foregroundStyle(Color.white.opacity(0.68))
+            }
         }
+        .frame(width: 280, height: 280)
     }
 
-    @ViewBuilder
-    private func ringBokeh(time: TimeInterval) -> some View {
+    private var ringBokeh: some View {
         let sparkles: [(CGFloat, CGFloat, CGFloat, Color, Double)] = [
-            (-114, -74, 3.6, SolsticePalette.amberBright, 0.2),
-            (108, -86, 3.0, SolsticePalette.amberBright, 1.4),
-            (132, 34, 3.2, SolsticePalette.violetGlow, 2.3),
-            (-92, 108, 3.5, SolsticePalette.amberGlow, 0.9),
-            (84, 118, 2.8, SolsticePalette.violetGlow, 1.9),
-            (-128, 22, 2.4, Color.white, 2.8)
+            (-114, -74, 3.6, SolsticePalette.amberBright, 0.72),
+            (108, -86, 3.0, SolsticePalette.amberBright, 0.58),
+            (132, 34, 3.2, SolsticePalette.violetGlow, 0.68),
+            (-92, 108, 3.5, SolsticePalette.amberGlow, 0.64),
+            (84, 118, 2.8, SolsticePalette.violetGlow, 0.55),
+            (-128, 22, 2.4, Color.white, 0.50)
         ]
-        ZStack {
+        return ZStack {
             ForEach(0..<sparkles.count, id: \.self) { idx in
                 let sp = sparkles[idx]
-                let alpha = reduceMotion ? 0.65 : (0.35 + 0.50 * sin(time * 1.2 + sp.4))
                 Circle()
-                    .fill(sp.3.opacity(alpha))
+                    .fill(sp.3.opacity(sp.4))
                     .frame(width: sp.2, height: sp.2)
                     .blur(radius: 0.6)
                     .offset(x: sp.0, y: sp.1)

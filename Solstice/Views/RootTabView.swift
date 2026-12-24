@@ -30,36 +30,48 @@ struct RootTabView: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            Group {
-                switch selectedTab {
-                case .home:
-                    HomeDashboardView(
-                        onOpenFocus: {
-                            withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
-                                selectedTab = .focus
-                            }
-                        },
-                        onOpenSoundMixer: {
-                            showingSoundMixer = true
-                        },
-                        onOpenSettings: {
-                            withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
-                                selectedTab = .settings
-                            }
+            // Keep Home, Rhythm, and Settings mounted so switching tabs is instantaneous
+            // (no SwiftData @Query / Swift Charts teardown). Mount FocusView only when active
+            // so the 60fps Metal breathing orb doesn't consume GPU off-screen.
+            ZStack {
+                HomeDashboardView(
+                    onOpenFocus: {
+                        withAnimation(.spring(response: 0.24, dampingFraction: 0.88)) {
+                            selectedTab = .focus
                         }
-                    )
-                case .focus:
+                    },
+                    onOpenSoundMixer: {
+                        showingSoundMixer = true
+                    },
+                    onOpenSettings: {
+                        withAnimation(.spring(response: 0.22, dampingFraction: 0.86)) {
+                            selectedTab = .settings
+                        }
+                    }
+                )
+                .opacity(selectedTab == .home ? 1 : 0)
+                .allowsHitTesting(selectedTab == .home)
+                .accessibilityHidden(selectedTab != .home)
+
+                RhythmInsightsView()
+                    .opacity(selectedTab == .rhythm ? 1 : 0)
+                    .allowsHitTesting(selectedTab == .rhythm)
+                    .accessibilityHidden(selectedTab != .rhythm)
+
+                SettingsView(onOpenSoundMixer: {
+                    showingSoundMixer = true
+                })
+                .opacity(selectedTab == .settings ? 1 : 0)
+                .allowsHitTesting(selectedTab == .settings)
+                .accessibilityHidden(selectedTab != .settings)
+
+                if selectedTab == .focus {
                     FocusView(onBack: {
-                        withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
+                        withAnimation(.spring(response: 0.24, dampingFraction: 0.88)) {
                             selectedTab = .home
                         }
                     })
-                case .rhythm:
-                    RhythmInsightsView()
-                case .settings:
-                    SettingsView(onOpenSoundMixer: {
-                        showingSoundMixer = true
-                    })
+                    .transition(.opacity)
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -80,7 +92,7 @@ struct RootTabView: View {
         }
         .onChange(of: timerStore.isPresentingFocusSession) { _, presenting in
             if presenting {
-                withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
+                withAnimation(.spring(response: 0.24, dampingFraction: 0.88)) {
                     selectedTab = .focus
                 }
                 timerStore.isPresentingFocusSession = false
@@ -88,7 +100,7 @@ struct RootTabView: View {
         }
         .onOpenURL { url in
             guard url.scheme == "solstice" else { return }
-            withAnimation(.spring(response: 0.36, dampingFraction: 0.82)) {
+            withAnimation(.spring(response: 0.22, dampingFraction: 0.86)) {
                 switch url.host {
                 case "home":
                     selectedTab = .home
