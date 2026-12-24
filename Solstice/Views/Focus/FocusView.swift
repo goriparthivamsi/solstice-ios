@@ -44,18 +44,19 @@ struct FocusView: View {
         }
         .sheet(isPresented: $showingAdvancedMixer) {
             NavigationStack {
-                ZStack {
-                    CircadianMeshBackground(mode: .activeFocus)
-                    SoundscapeMixerView()
-                }
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("Done") {
-                            showingAdvancedMixer = false
-                        }
-                        .foregroundStyle(.white)
+                SoundscapeMixerView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background {
+                        CircadianMeshBackground(mode: .activeFocus)
                     }
-                }
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Done") {
+                                showingAdvancedMixer = false
+                            }
+                            .foregroundStyle(.white)
+                        }
+                    }
             }
             .presentationDetents([.large])
             .presentationDragIndicator(.visible)

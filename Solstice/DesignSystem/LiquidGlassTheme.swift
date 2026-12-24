@@ -41,29 +41,28 @@ struct CircadianMeshBackground: View {
     let mode: SolsticeSurfaceMode
 
     var body: some View {
-        ZStack {
-            MeshGradient(
-                width: 3,
-                height: 3,
-                points: [
-                    SIMD2<Float>(0.0, 0.0),
-                    SIMD2<Float>(0.52, 0.0),
-                    SIMD2<Float>(1.0, 0.0),
-                    SIMD2<Float>(0.0, 0.48),
-                    SIMD2<Float>(0.48, 0.52),
-                    SIMD2<Float>(1.0, 0.52),
-                    SIMD2<Float>(0.0, 1.0),
-                    SIMD2<Float>(0.52, 1.0),
-                    SIMD2<Float>(1.0, 1.0)
-                ],
-                colors: palette(for: mode)
-            )
-            .ignoresSafeArea()
-
+        MeshGradient(
+            width: 3,
+            height: 3,
+            points: [
+                SIMD2<Float>(0.0, 0.0),
+                SIMD2<Float>(0.52, 0.0),
+                SIMD2<Float>(1.0, 0.0),
+                SIMD2<Float>(0.0, 0.48),
+                SIMD2<Float>(0.48, 0.52),
+                SIMD2<Float>(1.0, 0.52),
+                SIMD2<Float>(0.0, 1.0),
+                SIMD2<Float>(0.52, 1.0),
+                SIMD2<Float>(1.0, 1.0)
+            ],
+            colors: palette(for: mode)
+        )
+        .overlay {
             if case .activeFocus = mode {
                 auroraVeil
             }
-
+        }
+        .overlay {
             // Soft vignette keeps foreground refractive glass cards crisp and legible.
             RadialGradient(
                 colors: [
@@ -74,10 +73,11 @@ struct CircadianMeshBackground: View {
                 startRadius: 140,
                 endRadius: 680
             )
-            .ignoresSafeArea()
+            .allowsHitTesting(false)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
+        .ignoresSafeArea()
         .drawingGroup()
         .animation(.easeOut(duration: 0.26), value: mode)
     }

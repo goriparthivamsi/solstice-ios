@@ -117,18 +117,19 @@ struct RootTabView: View {
         }
         .sheet(isPresented: $showingSoundMixer) {
             NavigationStack {
-                ZStack {
-                    CircadianMeshBackground(mode: .activeFocus)
-                    SoundscapeMixerView()
-                }
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button("Done") {
-                            showingSoundMixer = false
-                        }
-                        .foregroundStyle(.white)
+                SoundscapeMixerView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background {
+                        CircadianMeshBackground(mode: .activeFocus)
                     }
-                }
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            Button("Done") {
+                                showingSoundMixer = false
+                            }
+                            .foregroundStyle(.white)
+                        }
+                    }
             }
             .presentationDetents([.large])
             .presentationDragIndicator(.visible)
