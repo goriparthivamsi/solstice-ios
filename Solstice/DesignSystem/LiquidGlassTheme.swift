@@ -78,7 +78,6 @@ struct CircadianMeshBackground: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
         .ignoresSafeArea()
-        .drawingGroup()
         .animation(.easeOut(duration: 0.26), value: mode)
     }
 

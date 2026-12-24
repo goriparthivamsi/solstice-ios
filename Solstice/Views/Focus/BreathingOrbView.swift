@@ -8,10 +8,12 @@ struct BreathingOrbView: View {
     let formattedTime: String
     let sessionTitle: String
     let sessionCountText: String
+    var orbSize: CGFloat = 288
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        let scale = orbSize / 288.0
         TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: reduceMotion)) { context in
             let t = reduceMotion
                 ? 0.0
@@ -31,15 +33,15 @@ struct BreathingOrbView: View {
                                 Color.clear
                             ],
                             center: .center,
-                            startRadius: 92,
-                            endRadius: 170
+                            startRadius: 92 * scale,
+                            endRadius: 170 * scale
                         )
                     )
-                    .frame(width: 332, height: 332)
+                    .frame(width: 332 * scale, height: 332 * scale)
                     .allowsHitTesting(false)
 
                 // Floating ambient micro-sparkles around sphere
-                orbBokehOverlay(time: Double(t))
+                orbBokehOverlay(time: Double(t), scale: scale)
                     .allowsHitTesting(false)
 
                 // Stitchable Metal refractive glass orb (pass explicit float2 size matching BreathingOrb.metal)
@@ -47,7 +49,7 @@ struct BreathingOrbView: View {
                     .fill(Color.white)
                     .colorEffect(
                         ShaderLibrary.breathingOrb(
-                            .float2(288, 288),
+                            .float2(Float(orbSize), Float(orbSize)),
                             .float(t),
                             .float(Float(progress)),
                             .float(breath),
@@ -56,19 +58,19 @@ struct BreathingOrbView: View {
                             .color(SolsticePalette.skyMist)
                         )
                     )
-                    .frame(width: 288, height: 288)
+                    .frame(width: orbSize, height: orbSize)
                     .accessibilityHidden(true)
 
                 // Centered crisp countdown & session subtitle
-                VStack(spacing: 8) {
+                VStack(spacing: max(4, 8 * scale)) {
                     Text(formattedTime)
-                        .font(SolsticeTypography.timerDisplay)
+                        .font(.system(size: max(38, 56 * scale), weight: .bold, design: .rounded))
                         .monospacedDigit()
                         .foregroundStyle(.white)
                         .contentTransition(.numericText())
                         .shadow(color: Color.black.opacity(0.35), radius: 10, y: 2)
 
-                    HStack(spacing: 6) {
+                    HStack(spacing: 4) {
                         Text(sessionTitle)
                             .foregroundStyle(.white.opacity(0.92))
                         Circle()
@@ -77,15 +79,18 @@ struct BreathingOrbView: View {
                         Text(sessionCountText)
                             .foregroundStyle(Color.white.opacity(0.76))
                     }
-                    .font(.system(size: 13.5, weight: .medium, design: .rounded))
+                    .font(.system(size: max(10.5, 13 * scale), weight: .medium, design: .rounded))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.82)
+                    .frame(maxWidth: orbSize * 0.78)
                 }
             }
-            .frame(width: 300, height: 300)
+            .frame(width: orbSize + 10, height: orbSize + 10)
         }
     }
 
     @ViewBuilder
-    private func orbBokehOverlay(time: Double) -> some View {
+    private func orbBokehOverlay(time: Double, scale: CGFloat) -> some View {
         let positions: [(CGFloat, CGFloat, CGFloat, Double)] = [
             (-126, -78, 3.2, 0.7),
             (132, -62, 2.8, 1.3),
@@ -102,7 +107,7 @@ struct BreathingOrbView: View {
                     .fill(SolsticePalette.skyMist.opacity(pulse))
                     .frame(width: item.2, height: item.2)
                     .blur(radius: 0.6)
-                    .offset(x: item.0, y: item.1)
+                    .offset(x: item.0 * scale, y: item.1 * scale)
             }
         }
     }

@@ -11,36 +11,47 @@ struct FocusView: View {
     @State private var showingAdvancedMixer = false
 
     var body: some View {
-        VStack(spacing: 0) {
-            topChrome
-                .padding(.horizontal, 20)
-                .padding(.top, 8)
+        GeometryReader { geo in
+            let isCompact = geo.size.height < 720
+            let orbSize: CGFloat = isCompact
+                ? min(232, max(192, geo.size.height * 0.34))
+                : 288
+            let controlSize: CGFloat = isCompact ? 66 : 78
+            let sliderHeight: CGFloat = isCompact ? 38 : 44
 
-            Spacer(minLength: 8)
+            VStack(spacing: 0) {
+                topChrome
+                    .padding(.horizontal, 20)
+                    .padding(.top, isCompact ? 6 : 8)
 
-            BreathingOrbView(
-                progress: timerStore.progress,
-                isRunning: timerStore.isRunning,
-                formattedTime: timerStore.formattedRemaining,
-                sessionTitle: timerStore.selectedPreset.title,
-                sessionCountText: "Session \(timerStore.sessionIndex) of \(timerStore.sessionTotal)"
-            )
-            .onTapGesture {
-                timerStore.activeSoundscapeLabel = soundEngine.dominantTrackLabel
-                timerStore.toggle(modelContext: modelContext)
+                Spacer(minLength: isCompact ? 4 : 8)
+
+                BreathingOrbView(
+                    progress: timerStore.progress,
+                    isRunning: timerStore.isRunning,
+                    formattedTime: timerStore.formattedRemaining,
+                    sessionTitle: timerStore.selectedPreset.title,
+                    sessionCountText: "Session \(timerStore.sessionIndex) of \(timerStore.sessionTotal)",
+                    orbSize: orbSize
+                )
+                .onTapGesture {
+                    timerStore.activeSoundscapeLabel = soundEngine.dominantTrackLabel
+                    timerStore.toggle(modelContext: modelContext)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Focus timer \(timerStore.formattedRemaining), \(timerStore.sessionProgressLabel)")
+                .accessibilityHint("Double tap to \(timerStore.isRunning ? "pause" : "start") focus session")
+
+                Spacer(minLength: isCompact ? 6 : 14)
+
+                spatialSoundscapeSheet(isCompact: isCompact, sliderHeight: sliderHeight)
+                    .padding(.horizontal, 20)
+
+                transportControls(buttonSize: controlSize)
+                    .padding(.top, isCompact ? 12 : 22)
+                    .padding(.bottom, isCompact ? 10 : 18)
             }
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("Focus timer \(timerStore.formattedRemaining), \(timerStore.sessionProgressLabel)")
-            .accessibilityHint("Double tap to \(timerStore.isRunning ? "pause" : "start") focus session")
-
-            Spacer(minLength: 14)
-
-            spatialSoundscapeSheet
-                .padding(.horizontal, 20)
-
-            transportControls
-                .padding(.top, 22)
-                .padding(.bottom, 18)
+            .frame(width: geo.size.width, height: geo.size.height)
         }
         .sheet(isPresented: $showingAdvancedMixer) {
             NavigationStack {
@@ -98,14 +109,14 @@ struct FocusView: View {
         }
     }
 
-    private var spatialSoundscapeSheet: some View {
-        VStack(alignment: .leading, spacing: 14) {
+    private func spatialSoundscapeSheet(isCompact: Bool, sliderHeight: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: isCompact ? 10 : 14) {
             HStack(spacing: 8) {
                 Image(systemName: "waveform")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(SolsticePalette.skyMist)
                 Text("Spatial Soundscape")
-                    .font(.system(size: 16, weight: .semibold, design: .rounded))
+                    .font(.system(size: isCompact ? 15 : 16, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.95))
                 Spacer()
                 Button {
@@ -126,10 +137,11 @@ struct FocusView: View {
                 .buttonStyle(.plain)
             }
 
-            VStack(spacing: 12) {
+            VStack(spacing: isCompact ? 8 : 12) {
                 ForEach(soundEngine.channels) { channel in
                     LiquidGlassChannelSlider(
                         kind: channel.kind,
+                        height: sliderHeight,
                         value: Binding(
                             get: { Double(channel.volume) },
                             set: { newValue in
@@ -144,26 +156,27 @@ struct FocusView: View {
                 }
             }
         }
-        .padding(18)
-        .liquidGlassCard(cornerRadius: 26, tintColor: SolsticePalette.skyMist, tintOpacity: 0.09)
+        .padding(isCompact ? 14 : 18)
+        .liquidGlassCard(cornerRadius: isCompact ? 22 : 26, tintColor: SolsticePalette.skyMist, tintOpacity: 0.09)
     }
 
-    private var transportControls: some View {
-        HStack(spacing: 26) {
+    private func transportControls(buttonSize: CGFloat) -> some View {
+        let isCompact = buttonSize < 72
+        return HStack(spacing: 26) {
             // Cyan-rimmed Pause / Resume button
             Button {
                 timerStore.activeSoundscapeLabel = soundEngine.dominantTrackLabel
                 timerStore.toggle(modelContext: modelContext)
             } label: {
-                VStack(spacing: 5) {
+                VStack(spacing: isCompact ? 3 : 5) {
                     Image(systemName: timerStore.isRunning ? "pause.fill" : "play.fill")
-                        .font(.system(size: 20, weight: .bold))
+                        .font(.system(size: isCompact ? 17 : 20, weight: .bold))
                         .foregroundStyle(SolsticePalette.cyanGlow)
                     Text(timerStore.isRunning ? "Pause" : "Resume")
-                        .font(.system(size: 12, weight: .medium, design: .rounded))
+                        .font(.system(size: isCompact ? 11 : 12, weight: .medium, design: .rounded))
                         .foregroundStyle(SolsticePalette.skyMist.opacity(0.92))
                 }
-                .frame(width: 78, height: 78)
+                .frame(width: buttonSize, height: buttonSize)
                 .background {
                     Circle()
                         .fill(
@@ -174,12 +187,12 @@ struct FocusView: View {
                                 ],
                                 center: .center,
                                 startRadius: 6,
-                                endRadius: 42
+                                endRadius: buttonSize * 0.54
                             )
                         )
                 }
                 .liquidGlassCircleButton(
-                    size: 78,
+                    size: buttonSize,
                     rimColor: SolsticePalette.cyanGlow,
                     glowOpacity: 0.45
                 )
@@ -193,15 +206,15 @@ struct FocusView: View {
                 timerStore.endSession(modelContext: modelContext)
                 onBack()
             } label: {
-                VStack(spacing: 5) {
+                VStack(spacing: isCompact ? 3 : 5) {
                     Image(systemName: "stop.fill")
-                        .font(.system(size: 18, weight: .bold))
+                        .font(.system(size: isCompact ? 16 : 18, weight: .bold))
                         .foregroundStyle(SolsticePalette.coralEnd)
                     Text("End")
-                        .font(.system(size: 12, weight: .medium, design: .rounded))
+                        .font(.system(size: isCompact ? 11 : 12, weight: .medium, design: .rounded))
                         .foregroundStyle(SolsticePalette.coralEnd.opacity(0.92))
                 }
-                .frame(width: 78, height: 78)
+                .frame(width: buttonSize, height: buttonSize)
                 .background {
                     Circle()
                         .fill(
@@ -212,12 +225,12 @@ struct FocusView: View {
                                 ],
                                 center: .center,
                                 startRadius: 6,
-                                endRadius: 42
+                                endRadius: buttonSize * 0.54
                             )
                         )
                 }
                 .liquidGlassCircleButton(
-                    size: 78,
+                    size: buttonSize,
                     rimColor: SolsticePalette.coralEnd,
                     glowOpacity: 0.42
                 )
@@ -231,6 +244,7 @@ struct FocusView: View {
 /// Custom tactile Liquid Glass capsule slider matching Screen 2's Soft Rain / Warm Vinyl / Alpine Wind rows.
 private struct LiquidGlassChannelSlider: View {
     let kind: SoundscapeKind
+    var height: CGFloat = 44
     @Binding var value: Double
 
     var body: some View {
@@ -276,7 +290,7 @@ private struct LiquidGlassChannelSlider: View {
                         RoundedRectangle(cornerRadius: 8, style: .continuous)
                             .strokeBorder(Color.white.opacity(0.75), lineWidth: 1.0)
                     }
-                    .frame(width: thumbWidth, height: 34)
+                    .frame(width: thumbWidth, height: max(28, height - 10))
                     .shadow(color: Color.black.opacity(0.28), radius: 6, y: 2)
                     .offset(x: max(4, min(width - thumbWidth - 4, fillWidth - thumbWidth - 2)))
 
@@ -315,6 +329,6 @@ private struct LiquidGlassChannelSlider: View {
                 }
             }
         }
-        .frame(height: 44)
+        .frame(height: height)
     }
 }

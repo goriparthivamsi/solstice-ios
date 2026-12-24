@@ -367,7 +367,9 @@ struct CircadianEnergyRingView: View {
                     .rotationEffect(.degrees(-90))
                     .frame(width: 246, height: 246)
             }
+            .frame(width: 348, height: 348)
             .drawingGroup()
+            .frame(width: 280, height: 280)
 
             // Center circadian telemetry
             VStack(spacing: 4) {
