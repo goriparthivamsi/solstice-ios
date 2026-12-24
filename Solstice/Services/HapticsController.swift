@@ -88,15 +88,21 @@ final class HapticsController {
     }
 
     #if os(iOS)
+    private nonisolated static func makeResetHandler(
+        for controller: HapticsController
+    ) -> CHHapticEngine.ResetHandler {
+        return { [weak controller] in
+            Task { @MainActor in
+                try? controller?.engine?.start()
+            }
+        }
+    }
+
     private func prepareEngineIfNeeded() {
         guard supportsHaptics else { return }
         if engine == nil {
             engine = try? CHHapticEngine()
-            engine?.resetHandler = { [weak self] in
-                Task { @MainActor in
-                    try? self?.engine?.start()
-                }
-            }
+            engine?.resetHandler = Self.makeResetHandler(for: self)
         }
         try? engine?.start()
     }

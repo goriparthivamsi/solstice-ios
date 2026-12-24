@@ -44,7 +44,9 @@ final class SpatialSoundscapeEngine {
     }
 
     func stop() {
-        engine.pause()
+        if isConfigured && engine.isRunning {
+            engine.pause()
+        }
         isPlaying = false
     }
 
@@ -91,7 +93,7 @@ final class SpatialSoundscapeEngine {
         let format = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 1)!
 
         for kind in SoundscapeKind.allCases {
-            let node = makeProceduralNode(for: kind, format: format)
+            let node = ProceduralDSPState.makeSourceNode(for: kind, format: format)
             sourceNodes[kind] = node
             engine.attach(node)
             engine.connect(node, to: environment, format: format)
@@ -119,9 +121,13 @@ final class SpatialSoundscapeEngine {
             z: -cos(radians) * radius
         )
     }
+}
 
-    private func makeProceduralNode(for kind: SoundscapeKind, format: AVAudioFormat) -> AVAudioSourceNode {
-        // Lightweight per-node filter state captured exclusively inside the render callback.
+/// Real-time safe DSP sample generator for ambient textures.
+/// Intentionally non-isolated so CoreAudio's real-time render thread never triggers
+/// Swift 6 MainActor executor assertions.
+private final class ProceduralDSPState: @unchecked Sendable {
+    nonisolated static func makeSourceNode(for kind: SoundscapeKind, format: AVAudioFormat) -> AVAudioSourceNode {
         let state = ProceduralDSPState(kind: kind, sampleRate: format.sampleRate)
         return AVAudioSourceNode(format: format) { _, _, frameCount, audioBufferList -> OSStatus in
             let ablPointer = UnsafeMutableAudioBufferListPointer(audioBufferList)
@@ -136,10 +142,6 @@ final class SpatialSoundscapeEngine {
             return noErr
         }
     }
-}
-
-/// Real-time safe DSP sample generator for ambient textures.
-private final class ProceduralDSPState: @unchecked Sendable {
     private let kind: SoundscapeKind
     private let sampleRate: Double
     private var b0: Float = 0

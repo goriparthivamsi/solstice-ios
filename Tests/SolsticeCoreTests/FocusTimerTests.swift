@@ -75,3 +75,36 @@ struct SyncPayloadTests {
         #expect(abs(paused.effectiveRemainingSeconds(at: now) - 900) < 0.01)
     }
 }
+
+#if canImport(Solstice)
+@Suite("Audio & Focus Lifecycle Safety")
+struct FocusLifecycleSafetyTests {
+    @MainActor
+    @Test("SpatialSoundscapeEngine renders on CoreAudio thread without MainActor crash")
+    func soundEngineStartStopSafety() async throws {
+        let engine = SpatialSoundscapeEngine()
+        engine.setVolume(0.7, for: .softRain)
+        engine.setVolume(0.4, for: .warmVinyl)
+        engine.start()
+        try await Task.sleep(for: .milliseconds(350))
+        engine.stop()
+        #expect(engine.isPlaying == false)
+    }
+
+    @MainActor
+    @Test("FocusTimerStore start, pause, resume, and end complete cleanly")
+    func timerStartPauseEndLifecycle() async throws {
+        let store = FocusTimerStore()
+        store.hapticsEnabled = false
+        store.launchQuickSession(title: "Deep Work", minutes: 45, modelContext: nil)
+        #expect(store.isRunning == true)
+        try await Task.sleep(for: .milliseconds(250))
+        store.toggle(modelContext: nil)
+        #expect(store.isRunning == false)
+        store.toggle(modelContext: nil)
+        #expect(store.isRunning == true)
+        store.endSession(modelContext: nil)
+        #expect(store.isRunning == false)
+    }
+}
+#endif

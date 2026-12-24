@@ -29,6 +29,9 @@ final class WatchConnectivityManager: NSObject {
         #if canImport(WatchConnectivity) && os(iOS)
         guard WCSession.isSupported() else { return }
         let session = WCSession.default
+        guard session.activationState == .activated,
+              session.isPaired,
+              session.isWatchAppInstalled else { return }
         let dict = payload.toDictionary()
         guard !dict.isEmpty else { return }
 
