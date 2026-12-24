@@ -1,0 +1,1004 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		08A7F5C7A2B89B875F2DA637 /* RhythmInsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31BEE7A60D8DBDB63D041C1B /* RhythmInsightsView.swift */; };
+		09BB8885D38302143111DA55 /* FocusLiveActivityIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9673D3269072708CC9DD8FC3 /* FocusLiveActivityIntents.swift */; };
+		0E28FC06948E4A7FB6FD8AE4 /* SolsticeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4701E4AD6D5E3B83951384F /* SolsticeApp.swift */; };
+		12DD431124317258DABAB20A /* SolsticeWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 78BD05EA2F82BA983F48F51F /* SolsticeWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1385E7BC6DECF7936CB8EE06 /* SyncPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9382C46CBBA3BF0A4054AB83 /* SyncPayload.swift */; };
+		148CBD4481E50CA72A2C8CFD /* FocusTimerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 417FFBCE6FB906FA71D9E326 /* FocusTimerTests.swift */; };
+		158C32D76A131F08995419C6 /* FocusTimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AF76861E7356B47ED09164B /* FocusTimerStore.swift */; };
+		23B8B4037592D71375EAB2CA /* CircadianPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1A1A06ED43643817F10D34 /* CircadianPhase.swift */; };
+		262C4395F1204847D6F73D19 /* CircadianPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1A1A06ED43643817F10D34 /* CircadianPhase.swift */; };
+		27F05D2B721563058887A73A /* WatchFocusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FF938F065F08FDAD51FA822 /* WatchFocusView.swift */; };
+		2DB5E8D559A303F1D6552EA4 /* BreathingOrbView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0404E160DD27DF8BDDB80A7F /* BreathingOrbView.swift */; };
+		32BDFA324C7AEAAA17F46CF7 /* SharedTimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92401AB9DE5DD3AA697E0681 /* SharedTimerState.swift */; };
+		32CB51F35B79336F0739738F /* FocusSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 065B6FCA2D57B8F57B9B68D5 /* FocusSession.swift */; };
+		34EFF88621F58889EF9E058F /* LiquidGlassTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0E347393FC7C7EE71AB2818 /* LiquidGlassTheme.swift */; };
+		38D7436B2D7640ECCF79C3F0 /* SoundscapeMixerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE9945CB3C9A06F3D8980D94 /* SoundscapeMixerView.swift */; };
+		3A393E4CF3F5295E3C933871 /* HapticsController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 167B93D53B2A9D6F00F57C71 /* HapticsController.swift */; };
+		3BCC585AF09084D2E2E61726 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4814BBA3665CC93B91177C74 /* Assets.xcassets */; };
+		47AA97A8229BE283F564C951 /* LiveActivityController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385BACF433BF2EA3287F6C93 /* LiveActivityController.swift */; };
+		4E0C05AFBD38C15366F76B60 /* BreathingOrb.metal in Sources */ = {isa = PBXBuildFile; fileRef = 325B6422A8AAF35243C59DDD /* BreathingOrb.metal */; };
+		55D4750C3014B43D4AD0768E /* HomeDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E66325CFE3BB08FFFC7F9ADD /* HomeDashboardView.swift */; };
+		5B969270602E5AF1EFB33F37 /* SolsticeWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A77BA730EFDDB1BF964B56EA /* SolsticeWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5E81B806E2169F2C7A908CD1 /* CircadianPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1A1A06ED43643817F10D34 /* CircadianPhase.swift */; };
+		6B27A24C910153D4C5389082 /* FocusView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA5C3CB61AFD4C3C4835A676 /* FocusView.swift */; };
+		748EE79CBF79BA173C431813 /* SyncPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9382C46CBBA3BF0A4054AB83 /* SyncPayload.swift */; };
+		8F643357CC8D1C6CAA9D634C /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F14070B67006EBB2834BE5C /* RootTabView.swift */; };
+		97303E1D528EAAB69A0900B4 /* SolsticeHomeWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 818852AD9239D628640CA1D0 /* SolsticeHomeWidget.swift */; };
+		99EF68E5C1DB6485F85A78C7 /* CircadianPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D1A1A06ED43643817F10D34 /* CircadianPhase.swift */; };
+		9A435AA3AF9A12CE3F944AB7 /* SpatialSoundscapeEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25BF533C722394DEF75D798B /* SpatialSoundscapeEngine.swift */; };
+		9C3030AFBA27D3FF2AFB1646 /* SolsticeWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66A742844C5682F8329A9F79 /* SolsticeWidgetBundle.swift */; };
+		A37C56598D472A4647BD14D4 /* SoundscapeTrack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49993CA154807F364FDDCE2A /* SoundscapeTrack.swift */; };
+		A45DDA936381DB533F0AE3B5 /* WatchConnectivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8E304975E90DE9F7E252EB6 /* WatchConnectivityManager.swift */; };
+		A8328980461BBE27727D723D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF1DE3E2251888B1E480AD08 /* SettingsView.swift */; };
+		AB7B68BDBAB9507BDFA869EF /* SharedTimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92401AB9DE5DD3AA697E0681 /* SharedTimerState.swift */; };
+		BCE606E8FBC3F5602B140DB0 /* SyncPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9382C46CBBA3BF0A4054AB83 /* SyncPayload.swift */; };
+		C405F956C6A822F737021B5A /* FocusActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A1081C17B0A4C5C9C1CEB1 /* FocusActivityAttributes.swift */; };
+		C6C9C695B79206FEAF5C6E4C /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0DBDF637ED26A844E1C33D /* Typography.swift */; };
+		C8759B129099534DE2488546 /* SolsticeWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5492D51179C3AF713CF67C10 /* SolsticeWatchApp.swift */; };
+		CA25681B5AA79177E329E3BD /* SharedTimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92401AB9DE5DD3AA697E0681 /* SharedTimerState.swift */; };
+		CA9F42D5DD06A3035A74542A /* SolsticeWatchWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ACB85756687B2F0A218515E /* SolsticeWatchWidget.swift */; };
+		CCFD91E390E5E3FC38EA0EB0 /* FocusActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A1081C17B0A4C5C9C1CEB1 /* FocusActivityAttributes.swift */; };
+		CE4AAE6D30B1201999346904 /* WatchConnectivityClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC29DB66A439EABA7558F6A6 /* WatchConnectivityClient.swift */; };
+		D0186F9BD64F5EF346CEE8CC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D7617580EBEB77986CC042C /* Assets.xcassets */; };
+		D1B476A43D36F00E8D69E684 /* SolsticeLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13D74C9846CB95BE692AD165 /* SolsticeLiveActivityWidget.swift */; };
+		D6E26327C4E7C7FBC8385366 /* FloatingPillTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF0750A99597C1BD6C42C1F1 /* FloatingPillTabBar.swift */; };
+		F38932734FDDC5ED7D5C82A4 /* SolsticeWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9D892E5161E6FB6DF163B5D4 /* SolsticeWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F53F468A3EABCDDC366AE5DB /* SharedTimerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92401AB9DE5DD3AA697E0681 /* SharedTimerState.swift */; };
+		FB4BFF56CFAED87A800B0464 /* SyncPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9382C46CBBA3BF0A4054AB83 /* SyncPayload.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4E3C8259DE739CD526DCC7C3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A74F1FA9E35631D7F440E3C3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8382942EF83E5CE351236AC8;
+			remoteInfo = SolsticeWidget;
+		};
+		607694EFE9195858B28B2B14 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A74F1FA9E35631D7F440E3C3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DA4CB575174B7C669F4E8113;
+			remoteInfo = Solstice;
+		};
+		C8914EC2FB96567704C9097B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A74F1FA9E35631D7F440E3C3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 77F0C1001CD07F87479ECE18;
+			remoteInfo = SolsticeWatchWidget;
+		};
+		CFFA08CF2E265F8B649CCD3A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A74F1FA9E35631D7F440E3C3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5F0BD9D5DA5B989ABE82172B;
+			remoteInfo = SolsticeWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		217D40FEC68E24EFD4DBD1F1 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				5B969270602E5AF1EFB33F37 /* SolsticeWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D2676C18E93908C1C971D895 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				12DD431124317258DABAB20A /* SolsticeWatchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE8CA1CB226880F0F1A8BF1A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F38932734FDDC5ED7D5C82A4 /* SolsticeWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0404E160DD27DF8BDDB80A7F /* BreathingOrbView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingOrbView.swift; sourceTree = "<group>"; };
+		065B6FCA2D57B8F57B9B68D5 /* FocusSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusSession.swift; sourceTree = "<group>"; };
+		0F14070B67006EBB2834BE5C /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		13D74C9846CB95BE692AD165 /* SolsticeLiveActivityWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolsticeLiveActivityWidget.swift; sourceTree = "<group>"; };
+		158897F25D9D7F1C84B0294B /* Solstice.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Solstice.entitlements; sourceTree = "<group>"; };
+		167B93D53B2A9D6F00F57C71 /* HapticsController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticsController.swift; sourceTree = "<group>"; };
+		1D1A1A06ED43643817F10D34 /* CircadianPhase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CircadianPhase.swift; sourceTree = "<group>"; };
+		25BF533C722394DEF75D798B /* SpatialSoundscapeEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpatialSoundscapeEngine.swift; sourceTree = "<group>"; };
+		2D7617580EBEB77986CC042C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		31BEE7A60D8DBDB63D041C1B /* RhythmInsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RhythmInsightsView.swift; sourceTree = "<group>"; };
+		325B6422A8AAF35243C59DDD /* BreathingOrb.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = BreathingOrb.metal; sourceTree = "<group>"; };
+		32A1081C17B0A4C5C9C1CEB1 /* FocusActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusActivityAttributes.swift; sourceTree = "<group>"; };
+		385BACF433BF2EA3287F6C93 /* LiveActivityController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityController.swift; sourceTree = "<group>"; };
+		3ACB85756687B2F0A218515E /* SolsticeWatchWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolsticeWatchWidget.swift; sourceTree = "<group>"; };
+		417FFBCE6FB906FA71D9E326 /* FocusTimerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTimerTests.swift; sourceTree = "<group>"; };
+		4814BBA3665CC93B91177C74 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		49993CA154807F364FDDCE2A /* SoundscapeTrack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundscapeTrack.swift; sourceTree = "<group>"; };
+		4AF76861E7356B47ED09164B /* FocusTimerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTimerStore.swift; sourceTree = "<group>"; };
+		5492D51179C3AF713CF67C10 /* SolsticeWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolsticeWatchApp.swift; sourceTree = "<group>"; };
+		5EF25D465F5069CA6EB15235 /* SolsticeCoreTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SolsticeCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		66A742844C5682F8329A9F79 /* SolsticeWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolsticeWidgetBundle.swift; sourceTree = "<group>"; };
+		6CA2EA8E9183075BF0860780 /* SolsticeWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SolsticeWidget.entitlements; sourceTree = "<group>"; };
+		758F84B373ECCEBEB1274F18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		78BD05EA2F82BA983F48F51F /* SolsticeWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SolsticeWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7D0DBDF637ED26A844E1C33D /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		818852AD9239D628640CA1D0 /* SolsticeHomeWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolsticeHomeWidget.swift; sourceTree = "<group>"; };
+		8FF938F065F08FDAD51FA822 /* WatchFocusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchFocusView.swift; sourceTree = "<group>"; };
+		92401AB9DE5DD3AA697E0681 /* SharedTimerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedTimerState.swift; sourceTree = "<group>"; };
+		9382C46CBBA3BF0A4054AB83 /* SyncPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncPayload.swift; sourceTree = "<group>"; };
+		9673D3269072708CC9DD8FC3 /* FocusLiveActivityIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusLiveActivityIntents.swift; sourceTree = "<group>"; };
+		9D892E5161E6FB6DF163B5D4 /* SolsticeWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SolsticeWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A72A3C42F2C12BF563AEA305 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A77BA730EFDDB1BF964B56EA /* SolsticeWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SolsticeWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE9945CB3C9A06F3D8980D94 /* SoundscapeMixerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundscapeMixerView.swift; sourceTree = "<group>"; };
+		AEFA49AE5CF6B1327656B47D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B0E347393FC7C7EE71AB2818 /* LiquidGlassTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiquidGlassTheme.swift; sourceTree = "<group>"; };
+		BA5C3CB61AFD4C3C4835A676 /* FocusView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusView.swift; sourceTree = "<group>"; };
+		C78D688787E3A0694B70094D /* Solstice.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Solstice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC29DB66A439EABA7558F6A6 /* WatchConnectivityClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchConnectivityClient.swift; sourceTree = "<group>"; };
+		DF0750A99597C1BD6C42C1F1 /* FloatingPillTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingPillTabBar.swift; sourceTree = "<group>"; };
+		DF1DE3E2251888B1E480AD08 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		E4701E4AD6D5E3B83951384F /* SolsticeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolsticeApp.swift; sourceTree = "<group>"; };
+		E66325CFE3BB08FFFC7F9ADD /* HomeDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeDashboardView.swift; sourceTree = "<group>"; };
+		F8E304975E90DE9F7E252EB6 /* WatchConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchConnectivityManager.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		083834534DAE9498FB84A101 /* SolsticeWatchWidget */ = {
+			isa = PBXGroup;
+			children = (
+				AEFA49AE5CF6B1327656B47D /* Info.plist */,
+				3ACB85756687B2F0A218515E /* SolsticeWatchWidget.swift */,
+			);
+			path = SolsticeWatchWidget;
+			sourceTree = "<group>";
+		};
+		0CC692DAFEA9C6D070D479B7 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				DF1DE3E2251888B1E480AD08 /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		12739361DE2F6164147E733F /* Focus */ = {
+			isa = PBXGroup;
+			children = (
+				0404E160DD27DF8BDDB80A7F /* BreathingOrbView.swift */,
+				BA5C3CB61AFD4C3C4835A676 /* FocusView.swift */,
+			);
+			path = Focus;
+			sourceTree = "<group>";
+		};
+		13B3883FCF502A8A8B99E029 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				1D1A1A06ED43643817F10D34 /* CircadianPhase.swift */,
+				32A1081C17B0A4C5C9C1CEB1 /* FocusActivityAttributes.swift */,
+				065B6FCA2D57B8F57B9B68D5 /* FocusSession.swift */,
+				49993CA154807F364FDDCE2A /* SoundscapeTrack.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		17AE1B2D9E62AAD16D704BEF /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				E66325CFE3BB08FFFC7F9ADD /* HomeDashboardView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		25A3B65CF1E058B14BF68ECC /* SolsticeWatch */ = {
+			isa = PBXGroup;
+			children = (
+				2D7617580EBEB77986CC042C /* Assets.xcassets */,
+				5492D51179C3AF713CF67C10 /* SolsticeWatchApp.swift */,
+				CC29DB66A439EABA7558F6A6 /* WatchConnectivityClient.swift */,
+				8FF938F065F08FDAD51FA822 /* WatchFocusView.swift */,
+			);
+			path = SolsticeWatch;
+			sourceTree = "<group>";
+		};
+		4CB8831A75F991CFB64D4989 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				25BF533C722394DEF75D798B /* SpatialSoundscapeEngine.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		504FE83FE95CB3EC23738A44 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0F14070B67006EBB2834BE5C /* RootTabView.swift */,
+				12739361DE2F6164147E733F /* Focus */,
+				17AE1B2D9E62AAD16D704BEF /* Home */,
+				5248EBA342A4B383BEC291BD /* Rhythm */,
+				0CC692DAFEA9C6D070D479B7 /* Settings */,
+				C7C3437E3F6D633471F86751 /* Soundscape */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5248EBA342A4B383BEC291BD /* Rhythm */ = {
+			isa = PBXGroup;
+			children = (
+				31BEE7A60D8DBDB63D041C1B /* RhythmInsightsView.swift */,
+			);
+			path = Rhythm;
+			sourceTree = "<group>";
+		};
+		8445C84DF452096962B8C590 /* SolsticeWidget */ = {
+			isa = PBXGroup;
+			children = (
+				9673D3269072708CC9DD8FC3 /* FocusLiveActivityIntents.swift */,
+				A72A3C42F2C12BF563AEA305 /* Info.plist */,
+				818852AD9239D628640CA1D0 /* SolsticeHomeWidget.swift */,
+				13D74C9846CB95BE692AD165 /* SolsticeLiveActivityWidget.swift */,
+				6CA2EA8E9183075BF0860780 /* SolsticeWidget.entitlements */,
+				66A742844C5682F8329A9F79 /* SolsticeWidgetBundle.swift */,
+			);
+			path = SolsticeWidget;
+			sourceTree = "<group>";
+		};
+		853529051B9856B43FF8B96E /* App */ = {
+			isa = PBXGroup;
+			children = (
+				758F84B373ECCEBEB1274F18 /* Info.plist */,
+				158897F25D9D7F1C84B0294B /* Solstice.entitlements */,
+				E4701E4AD6D5E3B83951384F /* SolsticeApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A345356EB37BB601D1FF69F6 = {
+			isa = PBXGroup;
+			children = (
+				BFDD3730B36D67C9D82E31C7 /* Shared */,
+				B7FFC16EB6CE0018A8454988 /* Solstice */,
+				CA8E9FFBCDF343699C94CBF4 /* SolsticeCoreTests */,
+				25A3B65CF1E058B14BF68ECC /* SolsticeWatch */,
+				083834534DAE9498FB84A101 /* SolsticeWatchWidget */,
+				8445C84DF452096962B8C590 /* SolsticeWidget */,
+				B452ED5A0AE0CD49D1A261C0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B452ED5A0AE0CD49D1A261C0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C78D688787E3A0694B70094D /* Solstice.app */,
+				5EF25D465F5069CA6EB15235 /* SolsticeCoreTests.xctest */,
+				A77BA730EFDDB1BF964B56EA /* SolsticeWatch.app */,
+				78BD05EA2F82BA983F48F51F /* SolsticeWatchWidget.appex */,
+				9D892E5161E6FB6DF163B5D4 /* SolsticeWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B7FFC16EB6CE0018A8454988 /* Solstice */ = {
+			isa = PBXGroup;
+			children = (
+				4814BBA3665CC93B91177C74 /* Assets.xcassets */,
+				853529051B9856B43FF8B96E /* App */,
+				4CB8831A75F991CFB64D4989 /* Audio */,
+				B9B15B179863BC83EFFDD3DA /* DesignSystem */,
+				13B3883FCF502A8A8B99E029 /* Models */,
+				EE04C99DE2A1A37F12790A7A /* Services */,
+				C6E9FA63A3EC1BFFBB3499F3 /* Shaders */,
+				504FE83FE95CB3EC23738A44 /* Views */,
+			);
+			path = Solstice;
+			sourceTree = "<group>";
+		};
+		B9B15B179863BC83EFFDD3DA /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				DF0750A99597C1BD6C42C1F1 /* FloatingPillTabBar.swift */,
+				B0E347393FC7C7EE71AB2818 /* LiquidGlassTheme.swift */,
+				7D0DBDF637ED26A844E1C33D /* Typography.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		BFDD3730B36D67C9D82E31C7 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				92401AB9DE5DD3AA697E0681 /* SharedTimerState.swift */,
+				9382C46CBBA3BF0A4054AB83 /* SyncPayload.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C6E9FA63A3EC1BFFBB3499F3 /* Shaders */ = {
+			isa = PBXGroup;
+			children = (
+				325B6422A8AAF35243C59DDD /* BreathingOrb.metal */,
+			);
+			path = Shaders;
+			sourceTree = "<group>";
+		};
+		C7C3437E3F6D633471F86751 /* Soundscape */ = {
+			isa = PBXGroup;
+			children = (
+				AE9945CB3C9A06F3D8980D94 /* SoundscapeMixerView.swift */,
+			);
+			path = Soundscape;
+			sourceTree = "<group>";
+		};
+		CA8E9FFBCDF343699C94CBF4 /* SolsticeCoreTests */ = {
+			isa = PBXGroup;
+			children = (
+				417FFBCE6FB906FA71D9E326 /* FocusTimerTests.swift */,
+			);
+			name = SolsticeCoreTests;
+			path = Tests/SolsticeCoreTests;
+			sourceTree = "<group>";
+		};
+		EE04C99DE2A1A37F12790A7A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				4AF76861E7356B47ED09164B /* FocusTimerStore.swift */,
+				167B93D53B2A9D6F00F57C71 /* HapticsController.swift */,
+				385BACF433BF2EA3287F6C93 /* LiveActivityController.swift */,
+				F8E304975E90DE9F7E252EB6 /* WatchConnectivityManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5F0BD9D5DA5B989ABE82172B /* SolsticeWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 490E9E10DCD80297C21ED951 /* Build configuration list for PBXNativeTarget "SolsticeWatch" */;
+			buildPhases = (
+				239893124FC0C82BD307E215 /* Sources */,
+				B0A095885DA2743AD291BF1E /* Resources */,
+				D2676C18E93908C1C971D895 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E0AEF5542077B47CAC8875E3 /* PBXTargetDependency */,
+			);
+			name = SolsticeWatch;
+			packageProductDependencies = (
+			);
+			productName = SolsticeWatch;
+			productReference = A77BA730EFDDB1BF964B56EA /* SolsticeWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		77F0C1001CD07F87479ECE18 /* SolsticeWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5BE5B90411575422DED219C9 /* Build configuration list for PBXNativeTarget "SolsticeWatchWidget" */;
+			buildPhases = (
+				3B58AF7D234DCCE0A6BB9B8A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SolsticeWatchWidget;
+			packageProductDependencies = (
+			);
+			productName = SolsticeWatchWidget;
+			productReference = 78BD05EA2F82BA983F48F51F /* SolsticeWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		8382942EF83E5CE351236AC8 /* SolsticeWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FA88B26ABB8ACDF65E56D6DD /* Build configuration list for PBXNativeTarget "SolsticeWidget" */;
+			buildPhases = (
+				2DD5B184A7E9557186347E66 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SolsticeWidget;
+			packageProductDependencies = (
+			);
+			productName = SolsticeWidget;
+			productReference = 9D892E5161E6FB6DF163B5D4 /* SolsticeWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CDF73A7300BBAA8E243726C0 /* SolsticeCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0C37194761A60C07605B6393 /* Build configuration list for PBXNativeTarget "SolsticeCoreTests" */;
+			buildPhases = (
+				FF3AF22D435F6DE5DC26E089 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				16E11AD1289DD57429B4F6CD /* PBXTargetDependency */,
+			);
+			name = SolsticeCoreTests;
+			packageProductDependencies = (
+			);
+			productName = SolsticeCoreTests;
+			productReference = 5EF25D465F5069CA6EB15235 /* SolsticeCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DA4CB575174B7C669F4E8113 /* Solstice */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8E01911CB77A17899A98AA4C /* Build configuration list for PBXNativeTarget "Solstice" */;
+			buildPhases = (
+				0828F902150F4A56D6454ED0 /* Sources */,
+				5C866679131F2D319F355025 /* Resources */,
+				EE8CA1CB226880F0F1A8BF1A /* Embed Foundation Extensions */,
+				217D40FEC68E24EFD4DBD1F1 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0C453D90E7CA9BA96981629D /* PBXTargetDependency */,
+				F8801A6BCB2CB998E9521FA0 /* PBXTargetDependency */,
+			);
+			name = Solstice;
+			packageProductDependencies = (
+			);
+			productName = Solstice;
+			productReference = C78D688787E3A0694B70094D /* Solstice.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A74F1FA9E35631D7F440E3C3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					5F0BD9D5DA5B989ABE82172B = {
+						DevelopmentTeam = K66R3H88B8;
+						ProvisioningStyle = Automatic;
+					};
+					77F0C1001CD07F87479ECE18 = {
+						DevelopmentTeam = K66R3H88B8;
+						ProvisioningStyle = Automatic;
+					};
+					8382942EF83E5CE351236AC8 = {
+						DevelopmentTeam = K66R3H88B8;
+						ProvisioningStyle = Automatic;
+					};
+					CDF73A7300BBAA8E243726C0 = {
+						DevelopmentTeam = K66R3H88B8;
+						ProvisioningStyle = Automatic;
+					};
+					DA4CB575174B7C669F4E8113 = {
+						DevelopmentTeam = K66R3H88B8;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = EC3950C318DBB86D90D84493 /* Build configuration list for PBXProject "Solstice" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A345356EB37BB601D1FF69F6;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B452ED5A0AE0CD49D1A261C0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DA4CB575174B7C669F4E8113 /* Solstice */,
+				8382942EF83E5CE351236AC8 /* SolsticeWidget */,
+				5F0BD9D5DA5B989ABE82172B /* SolsticeWatch */,
+				77F0C1001CD07F87479ECE18 /* SolsticeWatchWidget */,
+				CDF73A7300BBAA8E243726C0 /* SolsticeCoreTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5C866679131F2D319F355025 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BCC585AF09084D2E2E61726 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B0A095885DA2743AD291BF1E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D0186F9BD64F5EF346CEE8CC /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0828F902150F4A56D6454ED0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E0C05AFBD38C15366F76B60 /* BreathingOrb.metal in Sources */,
+				2DB5E8D559A303F1D6552EA4 /* BreathingOrbView.swift in Sources */,
+				262C4395F1204847D6F73D19 /* CircadianPhase.swift in Sources */,
+				D6E26327C4E7C7FBC8385366 /* FloatingPillTabBar.swift in Sources */,
+				CCFD91E390E5E3FC38EA0EB0 /* FocusActivityAttributes.swift in Sources */,
+				32CB51F35B79336F0739738F /* FocusSession.swift in Sources */,
+				158C32D76A131F08995419C6 /* FocusTimerStore.swift in Sources */,
+				6B27A24C910153D4C5389082 /* FocusView.swift in Sources */,
+				3A393E4CF3F5295E3C933871 /* HapticsController.swift in Sources */,
+				55D4750C3014B43D4AD0768E /* HomeDashboardView.swift in Sources */,
+				34EFF88621F58889EF9E058F /* LiquidGlassTheme.swift in Sources */,
+				47AA97A8229BE283F564C951 /* LiveActivityController.swift in Sources */,
+				08A7F5C7A2B89B875F2DA637 /* RhythmInsightsView.swift in Sources */,
+				8F643357CC8D1C6CAA9D634C /* RootTabView.swift in Sources */,
+				A8328980461BBE27727D723D /* SettingsView.swift in Sources */,
+				F53F468A3EABCDDC366AE5DB /* SharedTimerState.swift in Sources */,
+				0E28FC06948E4A7FB6FD8AE4 /* SolsticeApp.swift in Sources */,
+				38D7436B2D7640ECCF79C3F0 /* SoundscapeMixerView.swift in Sources */,
+				A37C56598D472A4647BD14D4 /* SoundscapeTrack.swift in Sources */,
+				9A435AA3AF9A12CE3F944AB7 /* SpatialSoundscapeEngine.swift in Sources */,
+				BCE606E8FBC3F5602B140DB0 /* SyncPayload.swift in Sources */,
+				C6C9C695B79206FEAF5C6E4C /* Typography.swift in Sources */,
+				A45DDA936381DB533F0AE3B5 /* WatchConnectivityManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		239893124FC0C82BD307E215 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				23B8B4037592D71375EAB2CA /* CircadianPhase.swift in Sources */,
+				AB7B68BDBAB9507BDFA869EF /* SharedTimerState.swift in Sources */,
+				C8759B129099534DE2488546 /* SolsticeWatchApp.swift in Sources */,
+				748EE79CBF79BA173C431813 /* SyncPayload.swift in Sources */,
+				CE4AAE6D30B1201999346904 /* WatchConnectivityClient.swift in Sources */,
+				27F05D2B721563058887A73A /* WatchFocusView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2DD5B184A7E9557186347E66 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E81B806E2169F2C7A908CD1 /* CircadianPhase.swift in Sources */,
+				C405F956C6A822F737021B5A /* FocusActivityAttributes.swift in Sources */,
+				09BB8885D38302143111DA55 /* FocusLiveActivityIntents.swift in Sources */,
+				32BDFA324C7AEAAA17F46CF7 /* SharedTimerState.swift in Sources */,
+				97303E1D528EAAB69A0900B4 /* SolsticeHomeWidget.swift in Sources */,
+				D1B476A43D36F00E8D69E684 /* SolsticeLiveActivityWidget.swift in Sources */,
+				9C3030AFBA27D3FF2AFB1646 /* SolsticeWidgetBundle.swift in Sources */,
+				FB4BFF56CFAED87A800B0464 /* SyncPayload.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3B58AF7D234DCCE0A6BB9B8A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				99EF68E5C1DB6485F85A78C7 /* CircadianPhase.swift in Sources */,
+				CA25681B5AA79177E329E3BD /* SharedTimerState.swift in Sources */,
+				CA9F42D5DD06A3035A74542A /* SolsticeWatchWidget.swift in Sources */,
+				1385E7BC6DECF7936CB8EE06 /* SyncPayload.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FF3AF22D435F6DE5DC26E089 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				148CBD4481E50CA72A2C8CFD /* FocusTimerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0C453D90E7CA9BA96981629D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8382942EF83E5CE351236AC8 /* SolsticeWidget */;
+			targetProxy = 4E3C8259DE739CD526DCC7C3 /* PBXContainerItemProxy */;
+		};
+		16E11AD1289DD57429B4F6CD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DA4CB575174B7C669F4E8113 /* Solstice */;
+			targetProxy = 607694EFE9195858B28B2B14 /* PBXContainerItemProxy */;
+		};
+		E0AEF5542077B47CAC8875E3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 77F0C1001CD07F87479ECE18 /* SolsticeWatchWidget */;
+			targetProxy = C8914EC2FB96567704C9097B /* PBXContainerItemProxy */;
+		};
+		F8801A6BCB2CB998E9521FA0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5F0BD9D5DA5B989ABE82172B /* SolsticeWatch */;
+			targetProxy = CFFA08CF2E265F8B649CCD3A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0465BF62F1932FD6E365B4E2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = K66R3H88B8;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		047E897B4710FD3709BF46B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = K66R3H88B8;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		08619AD1AD9EB4D89DFB9E05 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Solstice/App/Solstice.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Solstice/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vamsigoriparthi.solstice;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		1DB32931B59AF425C2BD4735 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Solstice;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.vamsigoriparthi.solstice;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vamsigoriparthi.solstice.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		46DF9DFF33BEA7B8A3817D74 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Solstice;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.vamsigoriparthi.solstice;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vamsigoriparthi.solstice.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		5A5729A7D191D0E639B622F9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Solstice/App/Solstice.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Solstice/App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vamsigoriparthi.solstice;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		63ACA817030C321F8A19CA13 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SolsticeWidget/SolsticeWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SolsticeWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vamsigoriparthi.solstice.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		88506264852191139C1D9CF6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vamsigoriparthi.solstice.SolsticeCoreTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Solstice.app/Solstice";
+			};
+			name = Release;
+		};
+		E75BA933C51218AF961528D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SolsticeWatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vamsigoriparthi.solstice.watchkitapp.widget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		F75A482E1717FF92B76ABFAD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = SolsticeWidget/SolsticeWidget.entitlements;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SolsticeWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vamsigoriparthi.solstice.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		FC4245ED1C3C5D0CA418C72F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SolsticeWatchWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vamsigoriparthi.solstice.watchkitapp.widget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		FCBDEA5D412DC95A618E69BF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.vamsigoriparthi.solstice.SolsticeCoreTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Solstice.app/Solstice";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0C37194761A60C07605B6393 /* Build configuration list for PBXNativeTarget "SolsticeCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FCBDEA5D412DC95A618E69BF /* Debug */,
+				88506264852191139C1D9CF6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		490E9E10DCD80297C21ED951 /* Build configuration list for PBXNativeTarget "SolsticeWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DB32931B59AF425C2BD4735 /* Debug */,
+				46DF9DFF33BEA7B8A3817D74 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5BE5B90411575422DED219C9 /* Build configuration list for PBXNativeTarget "SolsticeWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E75BA933C51218AF961528D4 /* Debug */,
+				FC4245ED1C3C5D0CA418C72F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8E01911CB77A17899A98AA4C /* Build configuration list for PBXNativeTarget "Solstice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A5729A7D191D0E639B622F9 /* Debug */,
+				08619AD1AD9EB4D89DFB9E05 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EC3950C318DBB86D90D84493 /* Build configuration list for PBXProject "Solstice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0465BF62F1932FD6E365B4E2 /* Debug */,
+				047E897B4710FD3709BF46B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FA88B26ABB8ACDF65E56D6DD /* Build configuration list for PBXNativeTarget "SolsticeWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63ACA817030C321F8A19CA13 /* Debug */,
+				F75A482E1717FF92B76ABFAD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A74F1FA9E35631D7F440E3C3 /* Project object */;
+}

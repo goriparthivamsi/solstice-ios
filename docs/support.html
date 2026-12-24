@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Solstice</title>
+  <meta name="description" content="Support, FAQ, and troubleshooting for Solstice on iOS 26 and Apple Watch.">
+  <link rel="icon" type="image/jpeg" href="assets/app-icon.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="mesh-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.jpg" alt="Solstice app icon">
+        <span>Solstice</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <a class="active" href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-hero fade-up">
+      <span class="status-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        Coming soon to the App Store
+      </span>
+      <h1>Support &amp; FAQ</h1>
+      <p>Troubleshooting tips, sync guidance, and how to reach the developer while Solstice prepares for TestFlight and App Store release.</p>
+    </section>
+
+    <section class="fade-up delay-1">
+      <div class="banner-notice">
+        <div>
+          <strong>Release Status:</strong> Solstice is currently in active pre-release development. Report bugs or request features directly on GitHub Issues.
+        </div>
+        <a class="btn btn-primary" href="https://github.com/goriparthivamsi/solstice-ios/issues" target="_blank" rel="noopener">Open GitHub Issues</a>
+      </div>
+
+      <article class="glass-card doc-card">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+          <h3>How does Apple Watch sync work?</h3>
+          <p>Solstice uses Apple&rsquo;s <code>WatchConnectivity</code> framework to sync active session state, remaining time, and circadian phase between your iPhone and paired Apple Watch. Open both apps once after installation; if the Watch appears disconnected, verify Bluetooth is enabled and both devices are unlocked nearby.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Is my focus history private and local-first?</h3>
+          <p>Yes. All completed focus sessions are saved on-device first using SwiftData. Solstice does not operate external servers, run advertising SDKs, or collect behavioral analytics. See our <a href="privacy.html">Privacy Policy</a> for complete details.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>How does iCloud sync work across devices?</h3>
+          <p>When enabled with your Apple Account, SwiftData automatically mirrors your session log to your private CloudKit container (<code>iCloud.com.vamsigoriparthi.solstice</code>). Only you can access this data. If you sign out of iCloud or decline cloud storage, Solstice continues working fully offline.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Why aren&rsquo;t ambient soundscapes playing in Simulator or background?</h3>
+          <p>Confirm the device isn&rsquo;t muted, master volume is raised in the Sound tab, and that the <strong>Audio</strong> background mode remains enabled in Xcode Signing &amp; Capabilities. On macOS Simulators, verify your Mac&rsquo;s default output device is selected.</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>Live Activity or Dynamic Island doesn&rsquo;t appear</h3>
+          <p>Check <strong>Settings &rarr; Solstice &rarr; Live Activities</strong> on your iPhone to make sure Live Activities are allowed, and ensure <code>NSSupportsLiveActivities</code> is set to <code>YES</code> in the app target&rsquo;s <code>Info.plist</code>.</p>
+        </div>
+      </article>
+
+      <article class="glass-card doc-card">
+        <h2>Contact &amp; Bug Reports</h2>
+        <p>For pre-release support, feature ideas, or reproducible bug reports (please include your iOS/watchOS version and device model):</p>
+        <ul>
+          <li><strong>GitHub Issues:</strong> <a href="https://github.com/goriparthivamsi/solstice-ios/issues" target="_blank" rel="noopener">github.com/goriparthivamsi/solstice-ios/issues</a></li>
+          <li><strong>Email Support:</strong> <a href="mailto:gvkvy8620@gmail.com">gvkvy8620@gmail.com</a></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Solstice &middot; Built for iOS 26 &amp; watchOS</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/goriparthivamsi/solstice-ios/issues" target="_blank" rel="noopener">GitHub Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

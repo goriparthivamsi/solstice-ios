@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Solstice</title>
+  <meta name="description" content="App Store-ready Privacy Policy for Solstice detailing local-first SwiftData storage and private CloudKit sync.">
+  <link rel="icon" type="image/jpeg" href="assets/app-icon.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="mesh-backdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a class="brand" href="index.html">
+        <img src="assets/app-icon.jpg" alt="Solstice app icon">
+        <span>Solstice</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="support.html">Support</a>
+        <a class="active" href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-hero fade-up">
+      <h1>Privacy Policy</h1>
+      <p>Effective December 23, 2026 &middot; Local-first, no tracking, no ads.</p>
+    </section>
+
+    <section class="fade-up delay-1">
+      <article class="glass-card doc-card">
+        <h2>Summary</h2>
+        <p>
+          <strong>Solstice does not collect, sell, rent, or transmit your personal data to the developer or any third party.</strong>
+          All focus sessions, circadian preferences, and soundscape settings remain on your device and, if enabled, inside your private Apple iCloud account.
+        </p>
+
+        <h3>1. Local-First Data Storage (SwiftData)</h3>
+        <p>
+          Focus session timestamps, durations, session titles, circadian phases, and soundscape preferences are stored locally on your iPhone using Apple&rsquo;s <strong>SwiftData</strong> framework. Uninstalling the app removes local app data from your device.
+        </p>
+
+        <h3>2. Optional Private iCloud Sync (CloudKit)</h3>
+        <p>
+          If you remain signed in to iCloud with iCloud Drive/sync enabled, Solstice mirrors your SwiftData records to your <strong>private CloudKit database</strong> managed exclusively by Apple. The developer cannot view, query, or export your iCloud data.
+        </p>
+
+        <h3>3. Apple Watch Connectivity</h3>
+        <p>
+          Timer state and play/pause/reset commands travel directly between your iPhone and paired Apple Watch over Apple&rsquo;s encrypted local <code>WatchConnectivity</code> transport. No external relay servers are used.
+        </p>
+
+        <h3>4. Optional HealthKit Integration</h3>
+        <p>
+          If future releases offer optional HealthKit mindfulness minutes logging, Solstice will request explicit system permission before writing any data and will never read unrelated health records, sell HealthKit data, or share it with advertisers or third-party data brokers.
+        </p>
+
+        <h3>5. Zero Tracking, Analytics, or Advertising</h3>
+        <ul>
+          <li>No third-party analytics SDKs or behavioral telemetry.</li>
+          <li>No advertising networks or cross-app tracking identifiers (IDFA).</li>
+          <li>No account registration or email login required to use the app.</li>
+          <li>Procedural ambient audio is synthesized on-device using <code>AVAudioEngine</code>; no audio streams or microphone recordings are collected.</li>
+        </ul>
+
+        <h3>6. Children&rsquo;s Privacy</h3>
+        <p>
+          Because Solstice collects no personal information from any user, it does not knowingly collect data from children under 13 (or the applicable age of digital consent in your jurisdiction).
+        </p>
+
+        <h3>7. Changes to This Policy</h3>
+        <p>
+          If future features change how data is processed (for example, adding optional cloud exports or HealthKit mindfulness logging), this Privacy Policy and the corresponding App Store Connect privacy nutrition labels will be updated prior to release.
+        </p>
+
+        <h3>8. Contact</h3>
+        <p>
+          Questions about this Privacy Policy may be submitted via GitHub Issues at
+          <a href="https://github.com/goriparthivamsi/solstice-ios/issues" target="_blank" rel="noopener">github.com/goriparthivamsi/solstice-ios/issues</a>
+          or by email at <a href="mailto:gvkvy8620@gmail.com">gvkvy8620@gmail.com</a>.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Solstice &middot; Local-First Privacy</span>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="support.html">Support</a>
+        <a href="https://github.com/goriparthivamsi/solstice-ios" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

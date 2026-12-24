@@ -1,0 +1,97 @@
+name: Solstice
+options:
+  bundleIdPrefix: com.vamsigoriparthi.solstice
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+  xcodeVersion: "26.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    DEVELOPMENT_TEAM: K66R3H88B8
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  Solstice:
+    type: application
+    platform: iOS
+    sources:
+      - path: Solstice
+        excludes:
+          - "**/*.md"
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vamsigoriparthi.solstice
+        INFOPLIST_FILE: Solstice/App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Solstice/App/Solstice.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+    dependencies:
+      - target: SolsticeWidget
+        embed: true
+      - target: SolsticeWatch
+        embed: true
+
+  SolsticeWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SolsticeWidget
+      - path: Shared
+      - path: Solstice/Models/CircadianPhase.swift
+      - path: Solstice/Models/FocusActivityAttributes.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vamsigoriparthi.solstice.widget
+        INFOPLIST_FILE: SolsticeWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: SolsticeWidget/SolsticeWidget.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+
+  SolsticeWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: SolsticeWatch
+      - path: Shared
+      - path: Solstice/Models/CircadianPhase.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vamsigoriparthi.solstice.watchkitapp
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.vamsigoriparthi.solstice
+        INFOPLIST_KEY_CFBundleDisplayName: Solstice
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: SolsticeWatchWidget
+        embed: true
+
+  SolsticeWatchWidget:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: SolsticeWatchWidget
+      - path: Shared
+      - path: Solstice/Models/CircadianPhase.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.vamsigoriparthi.solstice.watchkitapp.widget
+        INFOPLIST_FILE: SolsticeWatchWidget/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+
+  SolsticeCoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/SolsticeCoreTests
+    dependencies:
+      - target: Solstice
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
